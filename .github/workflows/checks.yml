@@ -1,0 +1,17 @@
+name: Checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - run: cc -std=c11 -Wall -Wextra -Werror digit_frequency.c -o digits
+      - run: |
+          test "$(printf '101 apples + 99' | ./digits)" = '1 2 0 0 0 0 0 0 0 2'
+          test "$(printf '' | ./digits)" = '0 0 0 0 0 0 0 0 0 0'
